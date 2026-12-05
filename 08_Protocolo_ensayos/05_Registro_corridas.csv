@@ -1,0 +1,4 @@
+﻿Corrida_ID,Fecha,Operador,Version_escena,Escala_tiempo,t_inicio_s,t_ultima_emision_s,t_fin_drenaje_s,Emitidas,Detectadas_entrada,Correctas,Incorrectas,Caidas,Otras_perdidas,Pendientes,Atascos,T_programado_s,T_paradas_falla_s,Pulsos_completos,Pulsos_una_pieza,Simultaneidad_laterales_observada,Evidencia,Notas
+R01,,,,,,,,,,,,,,,,,,,,,,
+R02,,,,,,,,,,,,,,,,,,,,,,
+R03,,,,,,,,,,,,,,,,,,,,,,

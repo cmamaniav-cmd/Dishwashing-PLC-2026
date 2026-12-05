@@ -1,0 +1,71 @@
+﻿Item,Item_OPC,Simbolo_base,Miembro_o_tag,Tipo_enlace,Tipo_punto_escena,Objeto_escena,Canal_escena,Grupo_escena,Direccion_escena,Posicion_escena,Existe_en_L5X,Estado_verificacion
+0,[PLC]Auto_mode,Auto_mode,Auto_mode,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+1,[PLC]ciclo_pusher,ciclo_pusher,ciclo_pusher,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+2,[PLC]cnc1_stop,cnc1_stop,cnc1_stop,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+3,[PLC]cnc2_stop,cnc2_stop,cnc2_stop,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+4,[PLC]cnc1_error,cnc1_error,cnc1_error,entrada_desde_escena,BinaryInput,MachiningCenter,Machining Center 1 (Has Error),hasError,2,"137,9,142",Sí,Enlace confirmado en escena y símbolo presente en L5X
+5,[PLC]cnc1_reset,cnc1_reset,cnc1_reset,salida_hacia_escena,BinaryOutput,MachiningCenter,Machining Center 1 (Reset),reset,17,"137,9,142",Sí,Enlace confirmado en escena y símbolo presente en L5X
+6,[PLC]cnc1_start,cnc1_start,cnc1_start,salida_hacia_escena,BinaryOutput,MachiningCenter,Machining Center 1 (Start),start,15,"137,9,142",Sí,Enlace confirmado en escena y símbolo presente en L5X
+7,[PLC]cnc2_error,cnc2_error,cnc2_error,entrada_desde_escena,BinaryInput,MachiningCenter,Machining Center 2 (Has Error),hasError,5,"137,9,190",Sí,Enlace confirmado en escena y símbolo presente en L5X
+8,[PLC]cnc2_reset,cnc2_reset,cnc2_reset,salida_hacia_escena,BinaryOutput,MachiningCenter,Machining Center 2 (Reset),reset,21,"137,9,190",Sí,Enlace confirmado en escena y símbolo presente en L5X
+9,[PLC]cnc2_start,cnc2_start,cnc2_start,salida_hacia_escena,BinaryOutput,MachiningCenter,Machining Center 2 (Start),start,19,"137,9,190",Sí,Enlace confirmado en escena y símbolo presente en L5X
+10,[PLC]cnc1_abierto,cnc1_abierto,cnc1_abierto,entrada_desde_escena,BinaryInput,MachiningCenter,Machining Center 1 (Opened),door,3,"137,9,142",Sí,Enlace confirmado en escena y símbolo presente en L5X
+11,[PLC]cnc1_ocupado,cnc1_ocupado,cnc1_ocupado,entrada_desde_escena,BinaryInput,MachiningCenter,Machining Center 1 (Is Busy),isBusy,1,"137,9,142",Sí,Enlace confirmado en escena y símbolo presente en L5X
+12,[PLC]cnc2_abierto,cnc2_abierto,cnc2_abierto,entrada_desde_escena,BinaryInput,MachiningCenter,Machining Center 2 (Opened),door,6,"137,9,190",Sí,Enlace confirmado en escena y símbolo presente en L5X
+13,[PLC]cnc2_ocupado,cnc2_ocupado,cnc2_ocupado,entrada_desde_escena,BinaryInput,MachiningCenter,Machining Center 2 (Is Busy),isBusy,4,"137,9,190",Sí,Enlace confirmado en escena y símbolo presente en L5X
+14,[PLC]desviar_plato,desviar_plato,desviar_plato,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+15,[PLC]emisor1,emisor1,emisor1,salida_hacia_escena,BinaryOutput,Emitter,Emitter 1 (Emit),Default,1,"4,9,150",Sí,Enlace confirmado en escena y símbolo presente en L5X
+16,[PLC]motor_adelante,motor_adelante,motor_adelante,salida_hacia_escena,BinaryOutput,BeltConveyor4M,MOTOR ADELANTE,Default,52,"253,3,155",Sí,Enlace confirmado en escena y símbolo presente en L5X
+17,[PLC]motor_derecha_1,motor_derecha_1,motor_derecha_1,salida_hacia_escena,BinaryOutput,StraightSpurConveyor,MOTOR DERECHA 1,Rotate,48,"229,4,166",Sí,Enlace confirmado en escena y símbolo presente en L5X
+18,[PLC]motor_derecha_1_1,motor_derecha_1_1,motor_derecha_1_1,salida_hacia_escena,BinaryOutput,BeltConveyor4M,MOTOR DERECHA 1_1,Default,53,"256,3,165",Sí,Enlace confirmado en escena y símbolo presente en L5X
+19,[PLC]motor_entrada,motor_entrada,motor_entrada,salida_hacia_escena,BinaryOutput,BeltConveyor4M,motor entrada,Default,0,"16,3,150",Sí,Enlace confirmado en escena y símbolo presente en L5X
+20,[PLC]motor_izquierda_1,motor_izquierda_1,motor_izquierda_1,salida_hacia_escena,BinaryOutput,StraightSpurConveyor,MOTOR IZQUIERDA 1,Reverse,51,"232,4,141",Sí,Enlace confirmado en escena y símbolo presente en L5X
+21,[PLC]motor_izquierda_1_1,motor_izquierda_1_1,motor_izquierda_1_1,salida_hacia_escena,BinaryOutput,BeltConveyor4M,MOTOR IZQUIERDA 1_1,Default,54,"256,3,145",Sí,Enlace confirmado en escena y símbolo presente en L5X
+22,[PLC]motor_lav1,motor_lav1,motor_lav1,salida_hacia_escena,BinaryOutput,BeltConveyor2M,motor lav 1,Default,5,"40,3,150",Sí,Enlace confirmado en escena y símbolo presente en L5X
+23,[PLC]motor_lav_1,motor_lav_1,motor_lav_1,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+24,[PLC]motor_lav_1_1,motor_lav_1_1,motor_lav_1_1,salida_hacia_escena,BinaryOutput,BeltConveyor2M,motor lav 1.1,Default,3,"56,3,150",Sí,Enlace confirmado en escena y símbolo presente en L5X
+25,[PLC]motor_lav_2_2,motor_lav_2_2,motor_lav_2_2,salida_hacia_escena,BinaryOutput,BeltConveyor2M,motor lav 2.2,Default,2,"56,3,157",Sí,Enlace confirmado en escena y símbolo presente en L5X
+26,[PLC]motor_lavadora_1,motor_lavadora_1,motor_lavadora_1,salida_hacia_escena,BinaryOutput,BeltConveyor4M,motor lavadora 1,Default,33,"99,3,132",Sí,Enlace confirmado en escena y símbolo presente en L5X
+27,[PLC]motor_lavadora_2,motor_lavadora_2,motor_lavadora_2,salida_hacia_escena,BinaryOutput,BeltConveyor4M,motor lavadora 2,Default,32,"99,3,178",Sí,Enlace confirmado en escena y símbolo presente en L5X
+28,[PLC]motor_union,motor_union,motor_union,salida_hacia_escena,BinaryOutput,BeltConveyor6M,MOTOR UNION,Default,44,"206,3,155",Sí,Enlace confirmado en escena y símbolo presente en L5X
+29,[PLC]motot_lav_2,motot_lav_2,motot_lav_2,salida_hacia_escena,BinaryOutput,BeltConveyor2M,motor lav 2,Default,4,"40,3,157",Sí,Enlace confirmado en escena y símbolo presente en L5X
+30,[PLC]open,open,open,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+31,[PLC]paso_pusher,paso_pusher,paso_pusher,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+32,[PLC]pieza_1,pieza_1,pieza_1,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+33,[PLC]pieza_4,pieza_4,pieza_4,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+34,[PLC]pieza_6,pieza_6,pieza_6,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+35,[PLC]plato_par,plato_par,plato_par,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+36,[PLC]pulso_desvio,pulso_desvio,pulso_desvio,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+37,[PLC]pulso_sensor,pulso_sensor,pulso_sensor,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+38,[PLC]pusher_1,pusher_1,pusher_1,salida_hacia_escena,BinaryOutput,Pusher,Pusher 1,Default,13,"40,6,142",Sí,Enlace confirmado en escena y símbolo presente en L5X
+39,[PLC]pusher_adelante,pusher_adelante,pusher_adelante,entrada_desde_escena,BinaryInput,Pusher,Pusher 1 (Front Limit),Front,13,"40,6,142",Sí,Enlace confirmado en escena y símbolo presente en L5X
+40,[PLC]pusher_atras,pusher_atras,pusher_atras,entrada_desde_escena,BinaryInput,Pusher,Pusher 1 (Back Limit),Back,14,"40,6,142",Sí,Enlace confirmado en escena y símbolo presente en L5X
+41,[PLC]residuo_plato,residuo_plato,residuo_plato,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+42,[PLC]retorno_pusher,retorno_pusher,retorno_pusher,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+43,[PLC]salida_1,salida_1,salida_1,salida_hacia_escena,BinaryOutput,StraightSpurConveyor,MOTOR SALIDA 1,Reverse,37,"170,4,129",Sí,Enlace confirmado en escena y símbolo presente en L5X
+44,[PLC]salida_2,salida_2,salida_2,salida_hacia_escena,BinaryOutput,StraightSpurConveyor,MOTOR SALIDA 2,Rotate,34,"167,4,183",Sí,Enlace confirmado en escena y símbolo presente en L5X
+45,[PLC]salida_1_1,salida_1_1,salida_1_1,salida_hacia_escena,BinaryOutput,BeltConveyor2M,MOTOR SALIDA 1_1,Default,38,"171,3,140",Sí,Enlace confirmado en escena y símbolo presente en L5X
+46,[PLC]salida_2_2,salida_2_2,salida_2_2,salida_hacia_escena,BinaryOutput,BeltConveyor2M,MOTOR SALIDA 2_2,Default,39,"171,3,169",Sí,Enlace confirmado en escena y símbolo presente en L5X
+47,[PLC]salida_1_1_1,salida_1_1_1,salida_1_1_1,salida_hacia_escena,BinaryOutput,StraightSpurConveyor,MOTOR SALIDA 1_1_1,Reverse,41,"189,4,144",Sí,Enlace confirmado en escena y símbolo presente en L5X
+48,[PLC]salida_2_2_2,salida_2_2_2,salida_2_2_2,salida_hacia_escena,BinaryOutput,StraightSpurConveyor,MOTOR SALIDA 2_2_2,Rotate,42,"186,4,169",Sí,Enlace confirmado en escena y símbolo presente en L5X
+49,[PLC]sensor_de_vision,sensor_de_vision,sensor_de_vision,entrada_desde_escena,IntInput,VisionSensor,Vision Sensor 1 (Value),Default,2,"227,14,155",Sí,Enlace confirmado en escena y símbolo presente en L5X
+50,[PLC]sensor_entrada,sensor_entrada,sensor_entrada,entrada_desde_escena,BinaryInput,DiffusePhotoelectricSensor,Diffuse Sensor 1,Default,0,"36,8,161",Sí,Enlace confirmado en escena y símbolo presente en L5X
+51,[PLC]Sistema_on,Sistema_on,Sistema_on,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+52,[PLC]sorter_avance,sorter_avance,sorter_avance,salida_hacia_escena,BinaryOutput,PopUpWheelSorter,SORTER ADELANTE,Forward,45,"233,5,155",Sí,Enlace confirmado en escena y símbolo presente en L5X
+53,[PLC]sorter_derecha,sorter_derecha,sorter_derecha,salida_hacia_escena,BinaryOutput,PopUpWheelSorter,SORTER DERECHA,Right,47,"233,5,155",Sí,Enlace confirmado en escena y símbolo presente en L5X
+54,[PLC]sorter_izquierda,sorter_izquierda,sorter_izquierda,salida_hacia_escena,BinaryOutput,PopUpWheelSorter,SORTER IZQUIERDA,Left,46,"233,5,155",Sí,Enlace confirmado en escena y símbolo presente en L5X
+55,[PLC]spur1A,spur1A,spur1A,salida_hacia_escena,BinaryOutput,StraightSpurConveyor,SPUR_LAVADORA_1_A,Rotate,25,"71,4,148",Sí,Enlace confirmado en escena y símbolo presente en L5X
+56,[PLC]spur1B,spur1B,spur1B,salida_hacia_escena,BinaryOutput,StraightSpurConveyor, SPUR_LAVADORA_1_B,Reverse,30,"75,4,127",Sí,Enlace confirmado en escena y símbolo presente en L5X
+57,[PLC]spur2A,spur2A,spur2A,salida_hacia_escena,BinaryOutput,StraightSpurConveyor, SPUR_LAVADORA_2_A,Reverse,24,"74,4,162",Sí,Enlace confirmado en escena y símbolo presente en L5X
+58,[PLC]spur2B,spur2B,spur2B,salida_hacia_escena,BinaryOutput,StraightSpurConveyor,SPUR LAVADORA 2 B,Rotate,27,"72,4,177",Sí,Enlace confirmado en escena y símbolo presente en L5X
+59,[PLC]start_PB,start_PB,start_PB,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+60,[PLC]stop_OK,stop_OK,stop_OK,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+61,[PLC]contador_platos.ACC,contador_platos,contador_platos.ACC,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+62,[PLC]t_emisor.ACC,t_emisor,t_emisor.ACC,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+63,[PLC]contador_platos.CD,contador_platos,contador_platos.CD,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+64,[PLC]contador_platos.CU,contador_platos,contador_platos.CU,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+65,[PLC]contador_platos.DN,contador_platos,contador_platos.DN,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+66,[PLC]t_emisor.DN,t_emisor,t_emisor.DN,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+67,[PLC]t_emisor.EN,t_emisor,t_emisor.EN,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+68,[PLC]contador_platos.OV,contador_platos,contador_platos.OV,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena
+69,[PLC]contador_platos.PRE,contador_platos,contador_platos.PRE,sin_enlace,,,,,,,Sí,Item OPC configurado pero no enlazado en la escena

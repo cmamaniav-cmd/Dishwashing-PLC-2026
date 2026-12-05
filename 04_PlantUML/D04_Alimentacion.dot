@@ -1,0 +1,21 @@
+digraph D04_Alimentacion {
+graph [rankdir=TB, bgcolor="white", pad=0.30, nodesep=0.32, ranksep=0.40, fontname="DejaVu Sans", fontsize=19, labelloc=t, label="04 | Alimentación — 13 rungs"];
+node [shape=box, style="rounded,filled", color="#44627a", fillcolor="#f1f6fa", fontcolor="#20394a", fontname="DejaVu Sans", fontsize=11, margin="0.16,0.10"];
+edge [color="#587083", fontname="DejaVu Sans", fontcolor="#38516a", fontsize=10, arrowsize=0.7];
+inicio [label="Entrada · Alimentacion", shape=oval, fillcolor="#e3f3ea", color="#39745c"];
+r0 [label="r0 · motor_entrada := Sistema_on"];
+r1 [label="r1 · Sistema_on AND NOT t_emisor.DN?", shape=diamond, style=filled, fillcolor="#fff4dc", color="#ac8443"];
+r1a [label="TON no retentivo\nPRE = 15000 ms"];
+r1b [label="TON deshabilitado\nACC, EN, TT, DN = 0"];
+r2 [label="r2 · emisor1 := Sistema_on AND ACC >= 12000"];
+r3_12 [label="r3–r12 · salidas según Sistema_on\nmotor_lav1 · motor_lav_1_1\nmotot_lav_2 · motor_lav_2_2\nmotor_lavadora_1 · motor_lavadora_2\nspur1A · spur1B · spur2A · spur2B"];
+fin [label="Retorno a MainRoutine", shape=oval, fillcolor="#e3f3ea", color="#39745c"];
+inicio -> r0;
+r0 -> r1;
+r1 -> r1a [label="Sí"];
+r1 -> r1b [label="No"];
+r1a -> r2;
+r1b -> r2;
+r2 -> r3_12;
+r3_12 -> fin;
+}

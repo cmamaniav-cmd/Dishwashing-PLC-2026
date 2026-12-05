@@ -1,0 +1,8 @@
+PASS: 65 etiquetas, 53 rungs, 7 JSR; 46 bloques ST por fuente.
+PASS: diccionario y matriz cotejados con el L5X.
+PASS: 70 ítems OPC guardados; 42 enlaces (10 entradas, 32 salidas), todos coincidentes con el diccionario y el L5X.
+SHA256 Factory I/O: fa9b13d20675e25c691047540146f413d2d41723784707c1d974b9efc70baaf7
+PASS: 7 fuentes DOT encapsuladas en PlantUML; 7 PNG y 7 SVG presentes y legibles.
+PASS: 40/40 combinaciones booleanas del sorter: modelo Ladder vs modelo ST al fin del barrido.
+SHA256 L5X: 4a45240ebdb2510055c3daa3992d4677311ceb4a7c17b42d5f4f644040aa2810
+No acredita compilación ST, equivalencia temporal, funcionamiento ni render PlantUML nativo.

@@ -1,0 +1,32 @@
+digraph D06_Clasificacion {
+graph [rankdir=TB, bgcolor="white", pad=0.30, nodesep=0.32, ranksep=0.40, fontname="DejaVu Sans", fontsize=19, labelloc=t, label="06 | Clasificación y recepción — 13 rungs"];
+node [shape=box, style="rounded,filled", color="#44627a", fillcolor="#f1f6fa", fontcolor="#20394a", fontname="DejaVu Sans", fontsize=11, margin="0.16,0.10"];
+edge [color="#587083", fontname="DejaVu Sans", fontcolor="#38516a", fontsize=10, arrowsize=0.7];
+inicio [label="Entrada · clasificacion", shape=oval, fillcolor="#e3f3ea", color="#39745c"];
+r0_3 [label="r0–r2 · pieza_4 / pieza_6 / pieza_1 :=\nSistema_on AND código = 4 / 6 / 1\nr3 · sorter_avance := Sistema_on"];
+r4 [label="r4 · marcha AND pieza_4?", shape=diamond, style=filled, fillcolor="#fff4dc", color="#ac8443"];
+r4a [label="OTL sorter_izquierda"];
+r5 [label="r5 · marcha AND pieza_6?", shape=diamond, style=filled, fillcolor="#fff4dc", color="#ac8443"];
+r5a [label="OTL sorter_derecha"];
+r6 [label="r6 · pieza_6 OR pieza_1 OR NOT marcha?", shape=diamond, style=filled, fillcolor="#fff4dc", color="#ac8443"];
+r6a [label="OTU sorter_izquierda"];
+r7 [label="r7 · pieza_4 OR pieza_1 OR NOT marcha?", shape=diamond, style=filled, fillcolor="#fff4dc", color="#ac8443"];
+r7a [label="OTU sorter_derecha"];
+r8_12 [label="r8–r12 · 5 motores de recepción := marcha\nmotor_izquierda_1 · motor_izquierda_1_1\nmotor_derecha_1 · motor_derecha_1_1 · motor_adelante"];
+fin [label="Retorno a MainRoutine", shape=oval, fillcolor="#e3f3ea", color="#39745c"];
+inicio -> r0_3;
+r0_3 -> r4;
+r4 -> r4a [label="Sí"];
+r4 -> r5 [label="No"];
+r4a -> r5;
+r5 -> r5a [label="Sí"];
+r5 -> r6 [label="No"];
+r5a -> r6;
+r6 -> r6a [label="Sí"];
+r6 -> r7 [label="No"];
+r6a -> r7;
+r7 -> r7a [label="Sí"];
+r7 -> r8_12 [label="No"];
+r7a -> r8_12;
+r8_12 -> fin;
+}

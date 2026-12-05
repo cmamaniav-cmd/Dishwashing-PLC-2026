@@ -1,0 +1,36 @@
+digraph D02_Proceso {
+graph [rankdir=TB, bgcolor="white", pad=0.30, nodesep=0.32, ranksep=0.40, fontname="DejaVu Sans", fontsize=19, labelloc=t, label="02 | Trayectoria conceptual de una pieza"];
+node [shape=box, style="rounded,filled", color="#44627a", fillcolor="#f1f6fa", fontcolor="#20394a", fontname="DejaVu Sans", fontsize=11, margin="0.16,0.10"];
+edge [color="#587083", fontname="DejaVu Sans", fontcolor="#38516a", fontsize=10, arrowsize=0.7];
+a [label="Emisión · TON 15 s / GEQ 12 s", shape=oval, fillcolor="#e3f3ea", color="#39745c"];
+b [label="Sensor de entrada · ONS y CTU"];
+c [label="¿ACC positivo y par?", shape=diamond, style=filled, fillcolor="#fff4dc", color="#ac8443"];
+l1 [label="Ruta directa · CNC 1"];
+l2 [label="Pusher · CNC 2\n(desvío sujeto a límite y ciclo)"];
+u [label="Convergencia de transportadores"];
+v [label="Sensor de visión · modo All Numerical\nsegún informe"];
+d [label="Código reconocido", shape=diamond, style=filled, fillcolor="#fff4dc", color="#ac8443"];
+left [label="4 · plato · izquierda"];
+mid [label="1 · cubiertos · centro"];
+right [label="6 · tazón · derecha"];
+other [label="Otro código: retiene dirección\nno hay nueva clase válida", shape=note, style=filled, fillcolor="#f8f4ef", color="#aa8d71"];
+end [label="Recepción en contenedores", shape=oval, fillcolor="#e3f3ea", color="#39745c"];
+note [label="Trayectoria conceptual, no un barrido PLC ni una traza medida.\nNo incluye almacenamiento robotizado.", shape=note, style=filled, fillcolor="#f8f4ef", color="#aa8d71"];
+a -> b;
+b -> c;
+c -> l1 [label="No"];
+c -> l2 [label="Sí"];
+l1 -> u;
+l2 -> u;
+u -> v;
+v -> d;
+d -> left [label="4"];
+left -> end;
+d -> mid [label="1"];
+mid -> end;
+d -> right [label="6"];
+right -> end;
+d -> other [label="0/otro"];
+other -> end [style=dashed];
+end -> note [style=dashed, arrowhead=none];
+}

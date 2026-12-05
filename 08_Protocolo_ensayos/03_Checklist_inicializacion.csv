@@ -1,0 +1,9 @@
+﻿Corrida_ID,Fecha_hora,Operador,Paso,Condicion_esperada,Valor_observado,Resultado,Evidencia,Notas
+,,,I01,PLC emulado RUN; driver conectado; prueba lectura/escritura,,,,
+,,,I02,Sistema_on=0; start_PB=0; stop_OK=0; Auto_mode=0; órdenes desactivadas,,,,
+,,,I03,Línea vacía; pusher_atras=1; pusher_adelante=0; sensor_entrada=0; visión sin pieza; CNC sin error,,,,
+,,,I04,42 canales sin fuerzas; 8 auxiliares documentados; PLC sin fuerzas,,,,
+,,,I05,Reset con sistema detenido; ACC=0; PRE=15; t_emisor.ACC=0; PRE=15000; memorias 0,,,,
+,,,I06,stop_OK=1; Auto_mode=1; pulso start_PB; Sistema_on enclavado,,,,
+,,,I07,Registro de piezas y método de cierre,,,,
+,,,I08,Balance cerrado; parada; registro antes del reset,,,,

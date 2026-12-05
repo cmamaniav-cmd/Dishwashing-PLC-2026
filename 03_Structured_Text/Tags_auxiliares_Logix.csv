@@ -1,0 +1,6 @@
+﻿Tag,Tipo,Ambito_recomendado,Funcion
+st_emisor,FBD_TIMER,MainProgram,TONR exclusivo de ST
+st_cond_entrada,BOOL,MainProgram,Condicion antes del ONS
+st_flanco_entrada,BOOL,MainProgram,Flanco de entrada
+st_cond_desvio,BOOL,MainProgram,Condicion antes del ONS de desvio
+st_flanco_desvio,BOOL,MainProgram,Flanco de desvio

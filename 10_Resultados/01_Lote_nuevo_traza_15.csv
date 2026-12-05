@@ -1,0 +1,16 @@
+﻿ID,Clase_reportada,Emision_relativa_s,Vision_relativa_s,Salida_sorter_relativa_s,Recepcion_relativa_s,Ciclo_s,Destino_esperado,Destino_reportado,Resultado,Codigo_esperado_no_medido,Notas
+N01,Plato,1,100,102.5,143.5,142.5,Izquierda,Izquierda,Correcta reportada,4,Código esperado por mapa; no lectura individual; cronómetro relativo a cada pieza
+N02,Plato,1,100,102.5,143.5,142.5,Izquierda,Izquierda,Correcta reportada,4,Código esperado por mapa; no lectura individual; cronómetro relativo a cada pieza
+N03,Tazón,1,100,102.5,143.5,142.5,Derecha,Derecha,Correcta reportada,6,Código esperado por mapa; no lectura individual; cronómetro relativo a cada pieza
+N04,Cubiertos,1,100,102.5,143.5,142.5,Centro,Centro,Correcta reportada,1,Código esperado por mapa; no lectura individual; cronómetro relativo a cada pieza
+N05,Tazón,1,100,102.5,143.5,142.5,Derecha,Derecha,Correcta reportada,6,Código esperado por mapa; no lectura individual; cronómetro relativo a cada pieza
+N06,Cubiertos,1,100,102.5,143.5,142.5,Centro,Centro,Correcta reportada,1,Código esperado por mapa; no lectura individual; cronómetro relativo a cada pieza
+N07,Cubiertos,1,100,102.5,143.5,142.5,Centro,Centro,Correcta reportada,1,Código esperado por mapa; no lectura individual; cronómetro relativo a cada pieza
+N08,Plato,1,100,102.5,143.5,142.5,Izquierda,Izquierda,Correcta reportada,4,Código esperado por mapa; no lectura individual; cronómetro relativo a cada pieza
+N09,Plato,1,100,102.5,143.5,142.5,Izquierda,Izquierda,Correcta reportada,4,Código esperado por mapa; no lectura individual; cronómetro relativo a cada pieza
+N10,Tazón,1,100,102.5,143.5,142.5,Derecha,Derecha,Correcta reportada,6,Código esperado por mapa; no lectura individual; cronómetro relativo a cada pieza
+N11,Plato,1,100,102.5,143.5,142.5,Izquierda,Izquierda,Correcta reportada,4,Código esperado por mapa; no lectura individual; cronómetro relativo a cada pieza
+N12,Tazón,1,100,102.5,143.5,142.5,Derecha,Derecha,Correcta reportada,6,Código esperado por mapa; no lectura individual; cronómetro relativo a cada pieza
+N13,Cubiertos,1,100,102.5,143.5,142.5,Centro,Centro,Correcta reportada,1,Código esperado por mapa; no lectura individual; cronómetro relativo a cada pieza
+N14,Tazón,1,100,102.5,143.5,142.5,Derecha,Derecha,Correcta reportada,6,Código esperado por mapa; no lectura individual; cronómetro relativo a cada pieza
+N15,Cubiertos,1,100,102.5,143.5,142.5,Centro,Centro,Correcta reportada,1,Código esperado por mapa; no lectura individual; cronómetro relativo a cada pieza

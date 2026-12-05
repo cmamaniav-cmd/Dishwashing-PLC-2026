@@ -1,0 +1,16 @@
+@startdot
+digraph D01_Arquitectura {
+graph [rankdir=TB, bgcolor="white", pad=0.30, nodesep=0.32, ranksep=0.40, fontname="DejaVu Sans", fontsize=19, labelloc=t, label="01 | Arquitectura de comunicación — documentación"];
+node [shape=box, style="rounded,filled", color="#44627a", fillcolor="#f1f6fa", fontcolor="#20394a", fontname="DejaVu Sans", fontsize=11, margin="0.16,0.10"];
+edge [color="#587083", fontname="DejaVu Sans", fontcolor="#38516a", fontsize=10, arrowsize=0.7];
+factory [label="Factory I/O 2.2.2 (escena verificada)\nPlanta virtual: sensores y actuadores"];
+opc [label="OPC Client DA\nÍtems [PLC] · 42 enlaces guardados"];
+rslinx [label="RSLinx Classic Professional\nTopic PLC · consulta nominal 1000 ms"];
+plc [label="Studio 5000 · Emulate 5570 rev. 33.011\nBackplane\\2 · MainTask continua · WD 500 ms"];
+nota [label="Versión, tarea y controlador: L5X verificado.\nMapeo: 42 enlaces cotejados con escena y L5X.\nConsulta nominal OPC: según informe; no medida aquí.", shape=note, style=filled, fillcolor="#f8f4ef", color="#aa8d71"];
+factory -> opc [label="intercambio de datos", dir=both];
+opc -> rslinx [label="intercambio de datos", dir=both];
+rslinx -> plc [label="intercambio de datos", dir=both];
+plc -> nota [style=dashed, arrowhead=none];
+}
+@enddot

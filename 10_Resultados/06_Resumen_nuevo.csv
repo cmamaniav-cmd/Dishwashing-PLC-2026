@@ -1,0 +1,12 @@
+﻿Indicador,Valor,Unidad,Alcance
+Emitidas,15,piezas,Reportado
+Correctas,15,piezas,Reportado
+Pérdidas,0,piezas,Reportado
+Exactitud global y condicional,100,%,15/15
+Duración de lote,353,s,Primera emisión a última recepción; cronometraje manual comunicado
+Ciclo individual,142.5,s,"143,5 - 1; 15 registros iguales"
+Caudal lote completo,152.9745,piezas/h,Incluye llenado y vaciado
+Duración teórica,352.5,s,"14*15+142,5"
+Diferencia medida - teórica,0.5,s,No acredita precisión subsegundo
+Tránsito sorter por ruta,2.5,s,Una medición por ruta reportada
+Margen nominal,12.5,s,"15 - 2,5; no margen mínimo en visión"

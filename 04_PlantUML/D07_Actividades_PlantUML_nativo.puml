@@ -1,0 +1,75 @@
+@startuml
+skinparam shadowing false
+skinparam activityBackgroundColor #F1F6FA
+skinparam activityBorderColor #44627A
+skinparam activityDiamondBackgroundColor #FFF4DC
+title 07 | Barrido cíclico — actividad PlantUML
+start
+repeat
+partition "control_general" {
+:r00 Sistema_on = stop_OK AND Auto_mode AND (start_PB OR Sistema_on);
+}
+partition "Alimentacion" {
+:r00 motor_entrada = Sistema_on;
+if (r01: Sistema_on AND NOT t_emisor.DN?) then (Sí)
+  :TON no retentivo PRE=15000 ms;
+else (No)
+  :Reiniciar TON;
+endif
+:r02 emisor1 = Sistema_on AND ACC >= 12000;
+:r03-r12 diez salidas de alimentación según marcha;
+}
+partition "distribucion" {
+:r00 flanco de (marcha AND sensor_entrada) / CTU PRE=15;
+:r01 residuo_plato = ACC MOD 2;
+:r02 plato_par = ACC > 0 AND residuo_plato = 0;
+:r03 desviar_plato = marcha AND sensor_entrada AND plato_par;
+:r04 ONS de marcha y desviar_plato / actualizar memoria;
+if (r04: flanco AND pusher_atras AND NOT ciclo?) then (Sí)
+  :OTL ciclo_pusher;
+endif
+if (r05: ciclo_pusher AND pusher_adelante?) then (Sí)
+  :OTL retorno_pusher;
+endif
+:r06 pusher_1 = marcha AND ciclo_pusher AND NOT retorno_pusher;
+if (r07: retorno_pusher AND pusher_atras?) then (Sí)
+  :OTU ciclo y retorno;
+endif
+if (r08: NOT marcha AND reset_contador?) then (Sí)
+  :RES contador_platos / conservar PRE;
+endif
+if (r09: NOT marcha?) then (Sí)
+  :OTU ciclo y retorno;
+endif
+}
+partition "lavadora_1" {
+:r00 cnc1_start = marcha AND NOT cnc1_error;
+}
+partition "lavadora_2" {
+:r00 cnc2_start = marcha AND NOT cnc2_error;
+}
+partition "union" {
+:r00-r06 siete salidas de transporte según marcha;
+}
+partition "clasificacion" {
+:r00 pieza_4 = marcha AND código = 4;
+:r01 pieza_6 = marcha AND código = 6;
+:r02 pieza_1 = marcha AND código = 1;
+:r03 sorter_avance = marcha;
+if (r04: marcha AND pieza_4?) then (Sí)
+  :OTL sorter_izquierda;
+endif
+if (r05: marcha AND pieza_6?) then (Sí)
+  :OTL sorter_derecha;
+endif
+if (r06: pieza_6 OR pieza_1 OR NOT marcha?) then (Sí)
+  :OTU sorter_izquierda;
+endif
+if (r07: pieza_4 OR pieza_1 OR NOT marcha?) then (Sí)
+  :OTU sorter_derecha;
+endif
+:r08-r12 cinco motores de recepción según marcha;
+}
+repeat while (Tarea en ejecución?) is (Sí) not (No)
+stop
+@enduml

@@ -1,0 +1,9 @@
+﻿Canal,Objeto,Direccion_escena,GUID,Valor_forzado_guardado,Enlace_OPC,X,Y,Z
+.,StraightSpurConveyor,11,313b4fd2-7580-4f7b-97ab-fd4044856085,False,No,74,4,162
+.,StraightSpurConveyor,26,ff50658b-cae2-44e1-8948-92175d5ca762,False,No,71,4,148
+.,StraightSpurConveyor,29,70b086a5-6e7c-4cea-a8e4-0aaf4183c91c,False,No,75,4,127
+.,StraightSpurConveyor,31,ba163d1c-1d4c-4cd2-898f-c2528e329e52,False,No,72,4,177
+.,StraightSpurConveyor,36,76ee7723-0ab4-4c19-9612-0806e8d829b8,False,No,170,4,129
+Emitter 2 (Emit),Emitter,9,bf17e114-74d5-4ba2-9f59-29f3cd3f5cb2,True,No,275,4,145
+Emitter 3 (Emit),Emitter,10,68db1489-1129-4a24-a308-dc7b578725ad,True,No,272,4,155
+Emitter 4 (Emit),Emitter,12,04c6325a-7978-4811-aaa5-8185e5d4df08,True,No,275,4,165

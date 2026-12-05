@@ -1,0 +1,146 @@
+﻿Rutina,Rung,Ladder_original_L5X,Logix_ST,IEC_ST,Nodo_diagrama_DOT,Actividad_PlantUML,Alcance_verificacion
+control_general,0,"XIC(stop_OK)XIC(Auto_mode)[XIC(start_PB) ,XIC(Sistema_on) ]OTE(Sistema_on);",Sistema_on := stop_OK AND Auto_mode AND (start_PB OR Sistema_on);,Sistema_on := stop_OK AND Auto_mode AND (start_PB OR Sistema_on);,D03:jsr0,D07: control_general,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+Alimentacion,0,XIC(Sistema_on)OTE(motor_entrada);,motor_entrada := Sistema_on;,motor_entrada := Sistema_on;,D04:r0,D07: Alimentacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+Alimentacion,1,"XIC(Sistema_on)XIO(t_emisor.DN)TON(t_emisor,?,?);","st_emisor.PRE := t_emisor.PRE;
+st_emisor.TimerEnable := Sistema_on AND NOT t_emisor.DN;
+st_emisor.Reset := NOT st_emisor.TimerEnable;
+TONR(st_emisor);
+t_emisor.ACC := st_emisor.ACC;
+t_emisor.EN := st_emisor.EN;
+t_emisor.TT := st_emisor.TT;
+t_emisor.DN := st_emisor.DN;","st_timer_enable := Sistema_on AND NOT t_emisor.DN;
+st_ton(IN := st_timer_enable, PT := DINT_TO_TIME(t_emisor.PRE));
+t_emisor.ACC := TIME_TO_DINT(st_ton.ET);
+t_emisor.EN := st_timer_enable;
+t_emisor.DN := st_ton.Q;
+t_emisor.TT := st_timer_enable AND NOT st_ton.Q;",D04:r1,D07: Alimentacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+Alimentacion,2,"XIC(Sistema_on)GEQ(t_emisor.ACC,12000)OTE(emisor1);",emisor1 := Sistema_on AND (t_emisor.ACC >= 12000);,emisor1 := Sistema_on AND (t_emisor.ACC >= 12000);,D04:r2,D07: Alimentacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+Alimentacion,3,XIC(Sistema_on)OTE(motor_lav1);,motor_lav1 := Sistema_on;,motor_lav1 := Sistema_on;,D04:r3_12,D07: Alimentacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+Alimentacion,4,XIC(Sistema_on)OTE(motor_lav_1_1);,motor_lav_1_1 := Sistema_on;,motor_lav_1_1 := Sistema_on;,D04:r3_12,D07: Alimentacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+Alimentacion,5,XIC(Sistema_on)OTE(motot_lav_2);,motot_lav_2 := Sistema_on;,motot_lav_2 := Sistema_on;,D04:r3_12,D07: Alimentacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+Alimentacion,6,XIC(Sistema_on)OTE(motor_lav_2_2);,motor_lav_2_2 := Sistema_on;,motor_lav_2_2 := Sistema_on;,D04:r3_12,D07: Alimentacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+Alimentacion,7,XIC(Sistema_on)OTE(motor_lavadora_1);,motor_lavadora_1 := Sistema_on;,motor_lavadora_1 := Sistema_on;,D04:r3_12,D07: Alimentacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+Alimentacion,8,XIC(Sistema_on)OTE(motor_lavadora_2);,motor_lavadora_2 := Sistema_on;,motor_lavadora_2 := Sistema_on;,D04:r3_12,D07: Alimentacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+Alimentacion,9,XIC(Sistema_on)OTE(spur1A);,spur1A := Sistema_on;,spur1A := Sistema_on;,D04:r3_12,D07: Alimentacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+Alimentacion,10,XIC(Sistema_on)OTE(spur1B);,spur1B := Sistema_on;,spur1B := Sistema_on;,D04:r3_12,D07: Alimentacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+Alimentacion,11,XIC(Sistema_on)OTE(spur2A);,spur2A := Sistema_on;,spur2A := Sistema_on;,D04:r3_12,D07: Alimentacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+Alimentacion,12,XIC(Sistema_on)OTE(spur2B);,spur2B := Sistema_on;,spur2B := Sistema_on;,D04:r3_12,D07: Alimentacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+distribucion,0,"XIC(Sistema_on)XIC(sensor_entrada)ONS(pulso_sensor)CTU(contador_platos,?,?);","st_cond_entrada := Sistema_on AND sensor_entrada;
+st_flanco_entrada := st_cond_entrada AND NOT pulso_sensor;
+pulso_sensor := st_cond_entrada;
+IF st_flanco_entrada AND NOT contador_platos.CU THEN
+    IF contador_platos.ACC = 2147483647 THEN
+        contador_platos.ACC := -2147483647 - 1;
+        contador_platos.OV := 1;
+    ELSE
+        contador_platos.ACC := contador_platos.ACC + 1;
+    END_IF;
+END_IF;
+contador_platos.CU := st_flanco_entrada;
+contador_platos.DN := (contador_platos.ACC >= contador_platos.PRE);","st_cond_entrada := Sistema_on AND sensor_entrada;
+st_flanco_entrada := st_cond_entrada AND NOT pulso_sensor;
+pulso_sensor := st_cond_entrada;
+IF st_flanco_entrada AND NOT contador_platos.CU THEN
+    IF contador_platos.ACC = 2147483647 THEN
+        contador_platos.ACC := -2147483647 - 1;
+        contador_platos.OV := TRUE;
+    ELSE
+        contador_platos.ACC := contador_platos.ACC + 1;
+    END_IF;
+END_IF;
+contador_platos.CU := st_flanco_entrada;
+contador_platos.DN := (contador_platos.ACC >= contador_platos.PRE);",D05:r0,D07: distribucion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+distribucion,1,"MOD(contador_platos.ACC,2,residuo_plato);",residuo_plato := contador_platos.ACC MOD 2;,residuo_plato := contador_platos.ACC MOD 2;,D05:r1_3,D07: distribucion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+distribucion,2,"GRT(contador_platos.ACC,0)EQU(residuo_plato,0)OTE(plato_par);",plato_par := (contador_platos.ACC > 0) AND (residuo_plato = 0);,plato_par := (contador_platos.ACC > 0) AND (residuo_plato = 0);,D05:r1_3,D07: distribucion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+distribucion,3,XIC(Sistema_on)XIC(sensor_entrada)XIC(plato_par)OTE(desviar_plato);,desviar_plato := Sistema_on AND sensor_entrada AND plato_par;,desviar_plato := Sistema_on AND sensor_entrada AND plato_par;,D05:r1_3,D07: distribucion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+distribucion,4,XIC(Sistema_on)XIC(desviar_plato)ONS(pulso_desvio)XIC(pusher_atras)XIO(ciclo_pusher)OTL(ciclo_pusher);,"st_cond_desvio := Sistema_on AND desviar_plato;
+st_flanco_desvio := st_cond_desvio AND NOT pulso_desvio;
+pulso_desvio := st_cond_desvio;
+IF st_flanco_desvio AND pusher_atras AND NOT ciclo_pusher THEN
+    ciclo_pusher := 1;
+END_IF;","st_cond_desvio := Sistema_on AND desviar_plato;
+st_flanco_desvio := st_cond_desvio AND NOT pulso_desvio;
+pulso_desvio := st_cond_desvio;
+IF st_flanco_desvio AND pusher_atras AND NOT ciclo_pusher THEN
+    ciclo_pusher := TRUE;
+END_IF;",D05:r4_ons/r4,D07: distribucion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+distribucion,5,XIC(ciclo_pusher)XIC(pusher_adelante)OTL(retorno_pusher);,"IF ciclo_pusher AND pusher_adelante THEN
+    retorno_pusher := 1;
+END_IF;","IF ciclo_pusher AND pusher_adelante THEN
+    retorno_pusher := TRUE;
+END_IF;",D05:r5,D07: distribucion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+distribucion,6,XIC(Sistema_on)XIC(ciclo_pusher)XIO(retorno_pusher)OTE(pusher_1);,pusher_1 := Sistema_on AND ciclo_pusher AND NOT retorno_pusher;,pusher_1 := Sistema_on AND ciclo_pusher AND NOT retorno_pusher;,D05:r6,D07: distribucion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+distribucion,7,"XIC(retorno_pusher)XIC(pusher_atras)[OTU(ciclo_pusher) ,OTU(retorno_pusher) ];","IF retorno_pusher AND pusher_atras THEN
+    ciclo_pusher := 0;
+    retorno_pusher := 0;
+END_IF;","IF retorno_pusher AND pusher_atras THEN
+    ciclo_pusher := FALSE;
+    retorno_pusher := FALSE;
+END_IF;",D05:r7,D07: distribucion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+distribucion,8,XIO(Sistema_on)XIC(reset_contador)RES(contador_platos);,"IF NOT Sistema_on AND reset_contador THEN
+    contador_platos.ACC := 0;
+    contador_platos.CU := 0;
+    contador_platos.CD := 0;
+    contador_platos.DN := 0;
+    contador_platos.OV := 0;
+    contador_platos.UN := 0;
+END_IF;","IF NOT Sistema_on AND reset_contador THEN
+    contador_platos.ACC := 0;
+    contador_platos.CU := FALSE;
+    contador_platos.CD := FALSE;
+    contador_platos.DN := FALSE;
+    contador_platos.OV := FALSE;
+    contador_platos.UN := FALSE;
+END_IF;",D05:r8,D07: distribucion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+distribucion,9,"XIO(Sistema_on)[OTU(ciclo_pusher) ,OTU(retorno_pusher) ];","IF NOT Sistema_on THEN
+    ciclo_pusher := 0;
+    retorno_pusher := 0;
+END_IF;","IF NOT Sistema_on THEN
+    ciclo_pusher := FALSE;
+    retorno_pusher := FALSE;
+END_IF;",D05:r9,D07: distribucion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+lavadora_1,0,XIC(Sistema_on)XIO(cnc1_error)OTE(cnc1_start);,cnc1_start := Sistema_on AND NOT cnc1_error;,cnc1_start := Sistema_on AND NOT cnc1_error;,D03:jsr3,D07: lavadora_1,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+lavadora_2,0,XIC(Sistema_on)XIO(cnc2_error)OTE(cnc2_start);,cnc2_start := Sistema_on AND NOT cnc2_error;,cnc2_start := Sistema_on AND NOT cnc2_error;,D03:jsr4,D07: lavadora_2,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+union,0,XIC(Sistema_on)OTE(salida_1);,salida_1 := Sistema_on;,salida_1 := Sistema_on;,D03:jsr5,D07: union,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+union,1,XIC(Sistema_on)OTE(salida_1_1);,salida_1_1 := Sistema_on;,salida_1_1 := Sistema_on;,D03:jsr5,D07: union,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+union,2,XIC(Sistema_on)OTE(salida_1_1_1);,salida_1_1_1 := Sistema_on;,salida_1_1_1 := Sistema_on;,D03:jsr5,D07: union,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+union,3,XIC(Sistema_on)OTE(salida_2);,salida_2 := Sistema_on;,salida_2 := Sistema_on;,D03:jsr5,D07: union,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+union,4,XIC(Sistema_on)OTE(salida_2_2);,salida_2_2 := Sistema_on;,salida_2_2 := Sistema_on;,D03:jsr5,D07: union,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+union,5,XIC(Sistema_on)OTE(salida_2_2_2);,salida_2_2_2 := Sistema_on;,salida_2_2_2 := Sistema_on;,D03:jsr5,D07: union,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+union,6,XIC(Sistema_on)OTE(motor_union);,motor_union := Sistema_on;,motor_union := Sistema_on;,D03:jsr5,D07: union,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+clasificacion,0,"XIC(Sistema_on)EQU(sensor_de_vision,4)OTE(pieza_4);",pieza_4 := Sistema_on AND (sensor_de_vision = 4);,pieza_4 := Sistema_on AND (sensor_de_vision = 4);,D06:r0_3,D07: clasificacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+clasificacion,1,"XIC(Sistema_on)EQU(sensor_de_vision,6)OTE(pieza_6);",pieza_6 := Sistema_on AND (sensor_de_vision = 6);,pieza_6 := Sistema_on AND (sensor_de_vision = 6);,D06:r0_3,D07: clasificacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+clasificacion,2,"XIC(Sistema_on)EQU(sensor_de_vision,1)OTE(pieza_1);",pieza_1 := Sistema_on AND (sensor_de_vision = 1);,pieza_1 := Sistema_on AND (sensor_de_vision = 1);,D06:r0_3,D07: clasificacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+clasificacion,3,XIC(Sistema_on)OTE(sorter_avance);,sorter_avance := Sistema_on;,sorter_avance := Sistema_on;,D06:r0_3,D07: clasificacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+clasificacion,4,XIC(Sistema_on)XIC(pieza_4)OTL(sorter_izquierda);,"IF Sistema_on AND pieza_4 THEN
+    sorter_izquierda := 1;
+END_IF;","IF Sistema_on AND pieza_4 THEN
+    sorter_izquierda := TRUE;
+END_IF;",D06:r4,D07: clasificacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+clasificacion,5,XIC(Sistema_on)XIC(pieza_6)OTL(sorter_derecha);,"IF Sistema_on AND pieza_6 THEN
+    sorter_derecha := 1;
+END_IF;","IF Sistema_on AND pieza_6 THEN
+    sorter_derecha := TRUE;
+END_IF;",D06:r5,D07: clasificacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+clasificacion,6,"[XIC(pieza_6) ,[XIC(pieza_1) ,XIO(Sistema_on) ] ]OTU(sorter_izquierda);","IF pieza_6 OR pieza_1 OR NOT Sistema_on THEN
+    sorter_izquierda := 0;
+END_IF;","IF pieza_6 OR pieza_1 OR NOT Sistema_on THEN
+    sorter_izquierda := FALSE;
+END_IF;",D06:r6,D07: clasificacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+clasificacion,7,"[XIC(pieza_4) ,[XIC(pieza_1) ,XIO(Sistema_on) ] ]OTU(sorter_derecha);","IF pieza_4 OR pieza_1 OR NOT Sistema_on THEN
+    sorter_derecha := 0;
+END_IF;","IF pieza_4 OR pieza_1 OR NOT Sistema_on THEN
+    sorter_derecha := FALSE;
+END_IF;",D06:r7,D07: clasificacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+clasificacion,8,XIC(Sistema_on)OTE(motor_izquierda_1);,motor_izquierda_1 := Sistema_on;,motor_izquierda_1 := Sistema_on;,D06:r8_12,D07: clasificacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+clasificacion,9,XIC(Sistema_on)OTE(motor_izquierda_1_1);,motor_izquierda_1_1 := Sistema_on;,motor_izquierda_1_1 := Sistema_on;,D06:r8_12,D07: clasificacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+clasificacion,10,XIC(Sistema_on)OTE(motor_derecha_1);,motor_derecha_1 := Sistema_on;,motor_derecha_1 := Sistema_on;,D06:r8_12,D07: clasificacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+clasificacion,11,XIC(Sistema_on)OTE(motor_derecha_1_1);,motor_derecha_1_1 := Sistema_on;,motor_derecha_1_1 := Sistema_on;,D06:r8_12,D07: clasificacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+clasificacion,12,XIC(Sistema_on)OTE(motor_adelante);,motor_adelante := Sistema_on;,motor_adelante := Sistema_on;,D06:r8_12,D07: clasificacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+MainRoutine,0,"JSR(control_general,0);",Bloque control_general en orden de barrido; no JSR en ST monolítico,Bloque control_general en orden de barrido; no JSR en ST monolítico,D03:jsr0,D07: control_general,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+MainRoutine,1,"JSR(Alimentacion,0);",Bloque Alimentacion en orden de barrido; no JSR en ST monolítico,Bloque Alimentacion en orden de barrido; no JSR en ST monolítico,D03:jsr1,D07: Alimentacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+MainRoutine,2,"JSR(distribucion,0);",Bloque distribucion en orden de barrido; no JSR en ST monolítico,Bloque distribucion en orden de barrido; no JSR en ST monolítico,D03:jsr2,D07: distribucion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+MainRoutine,3,"JSR(lavadora_1,0);",Bloque lavadora_1 en orden de barrido; no JSR en ST monolítico,Bloque lavadora_1 en orden de barrido; no JSR en ST monolítico,D03:jsr3,D07: lavadora_1,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+MainRoutine,4,"JSR(lavadora_2,0);",Bloque lavadora_2 en orden de barrido; no JSR en ST monolítico,Bloque lavadora_2 en orden de barrido; no JSR en ST monolítico,D03:jsr4,D07: lavadora_2,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+MainRoutine,5,"JSR(union,0);",Bloque union en orden de barrido; no JSR en ST monolítico,Bloque union en orden de barrido; no JSR en ST monolítico,D03:jsr5,D07: union,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"
+MainRoutine,6,"JSR(clasificacion,0);",Bloque clasificacion en orden de barrido; no JSR en ST monolítico,Bloque clasificacion en orden de barrido; no JSR en ST monolítico,D03:jsr6,D07: clasificacion,"Cotejo estático por rung; prueba Logix global básica, no equivalencia individual"

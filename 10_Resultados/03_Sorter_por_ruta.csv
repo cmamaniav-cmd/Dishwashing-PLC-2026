@@ -1,0 +1,4 @@
+﻿Clase,Direccion,Transito_ruedas_s_reportado,N_minimo,Separacion_nominal_emision_s,Margen_nominal_s,Notas
+Plato,Izquierda,2.5,1,15,12.5,Medición manual reportada; sin cronometraje de separación en visión por ruta
+Tazón,Derecha,2.5,1,15,12.5,Medición manual reportada; sin cronometraje de separación en visión por ruta
+Cubiertos,Centro,2.5,1,15,12.5,Medición manual reportada; sin cronometraje de separación en visión por ruta

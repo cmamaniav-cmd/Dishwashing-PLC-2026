@@ -1,0 +1,23 @@
+digraph D03_Barrido {
+graph [rankdir=TB, bgcolor="white", pad=0.30, nodesep=0.32, ranksep=0.40, fontname="DejaVu Sans", fontsize=19, labelloc=t, label="03 | Orden real de MainRoutine"];
+node [shape=box, style="rounded,filled", color="#44627a", fillcolor="#f1f6fa", fontcolor="#20394a", fontname="DejaVu Sans", fontsize=11, margin="0.16,0.10"];
+edge [color="#587083", fontname="DejaVu Sans", fontcolor="#38516a", fontsize=10, arrowsize=0.7];
+inicio [label="Inicio del barrido MainTask", shape=oval, fillcolor="#e3f3ea", color="#39745c"];
+jsr0 [label="JSR 0 · control_general\n1 rungs · Enclavamiento general"];
+jsr1 [label="JSR 1 · Alimentacion\n13 rungs · TON, GEQ y 11 salidas adicionales"];
+jsr2 [label="JSR 2 · distribucion\n10 rungs · CTU, MOD, ONS, pusher, RES"];
+jsr3 [label="JSR 3 · lavadora_1\n1 rungs · Permiso CNC 1"];
+jsr4 [label="JSR 4 · lavadora_2\n1 rungs · Permiso CNC 2"];
+jsr5 [label="JSR 5 · union\n7 rungs · 7 salidas de transporte"];
+jsr6 [label="JSR 6 · clasificacion\n13 rungs · EQU, OTL/OTU y recepción"];
+fin [label="Fin de barrido", shape=oval, fillcolor="#e3f3ea", color="#39745c"];
+inicio -> jsr0;
+jsr0 -> jsr1;
+jsr1 -> jsr2;
+jsr2 -> jsr3;
+jsr3 -> jsr4;
+jsr4 -> jsr5;
+jsr5 -> jsr6;
+jsr6 -> fin;
+fin -> inicio [label="tarea continua", constraint=false];
+}

@@ -1,0 +1,5 @@
+﻿Lote,Emitidas,Correctas,Incorrectas,Caidas_CNC,Ventana_reportada_s,Parada_general_reportada_s,Caudal_normalizado_p_h,Efectividad_pct
+1,15,13,0,2,238,0,196.64,86.67
+2,15,14,0,1,240,0,210.0,93.33
+3,15,14,0,1,240,0,210.0,93.33
+Total,45,41,0,4,718,0,205.57,91.11
