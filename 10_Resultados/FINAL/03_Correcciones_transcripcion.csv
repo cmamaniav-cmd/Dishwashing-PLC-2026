@@ -1,0 +1,5 @@
+﻿corrida,pieza,campo,valor_original,valor_corregido,justificacion
+1,14,emision_s,205,195,Autor confirma intervalo de 15 s
+1,15,emision_s,220,210,Autor confirma intervalo de 15 s
+2,15,recepcion_s,368,353,Autor corrige tiempo final a 353 s
+2,lote,duracion_s,368,353,Autor corrige duracion total

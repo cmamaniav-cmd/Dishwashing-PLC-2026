@@ -1,0 +1,5 @@
+﻿corrida,emitidas,correctas,platos,tazones,cubiertos,perdidas,duracion_s,paradas_s,disponibilidad_observada_pct,efectividad_pct,caudal_piezas_h,media_ciclo_s,varianza_muestral_s2,desviacion_muestral_s,transiciones_distinta_clase
+1,15,15,4,6,5,0,353,0,100,100,152.974504,143,0,0,13
+2,15,15,6,4,5,0,353,0,100,100,152.974504,143,0,0,10
+3,15,15,6,5,4,0,353,0,100,100,152.974504,143,0,0,10
+TOTAL,45,45,16,15,14,0,1059,0,100,100,152.974504,143,0,0,33

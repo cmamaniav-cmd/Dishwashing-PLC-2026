@@ -1,60 +1,29 @@
-# Lavavajillas PLC 2026
-**Repositorio de reproducibilidad técnica | Réplica académica SIL**
-
-Línea virtual de alimentación, lavado, clasificación y recepción de vajilla. Material complementario al informe y a la respuesta a revisores. Alcance: recepción en tres contenedores; no se reivindica almacenamiento robotizado ni validación industrial física.
-
-## Versión V5 — 5 de diciembre de 2026
-
-Consultar [resultados experimentales](10_Resultados/README.md), [índice de capturas](09_Evidencias/Indice_capturas.csv), [validación Logix](06_Verificacion/Validacion_Logix_ST_V5.md) y [actualizaciones para informe y réplica](07_Apoyo_redaccion/Actualizacion_V5_informe_y_replica.md). El paquete es complemento técnico; no sustituye los documentos de entrega directa.
-
-## Índice de archivos
-
-| Bloque | Archivo | Estado |
-|---|---|---|
-| PLC original | [PLC_definitivo_Ladder.L5X](01_PLC/PLC_definitivo_Ladder.L5X) | Copia íntegra del archivo aportado, XML inspeccionado |
-| Planta | [Escena Factory I/O](02_FactoryIO/diswashin.factoryio) · [resumen](02_FactoryIO/Resumen_escena_FactoryIO.md) · [mapa OPC](02_FactoryIO/Mapa_OPC_escena.csv) | Escena original incorporada; 42 enlaces OPC confirmados |
-| ST Logix | [DISHWASHING_Logix_ST.st](03_Structured_Text/DISHWASHING_Logix_ST.st) · [auxiliares](03_Structured_Text/Tags_auxiliares_Logix.csv) | Fuente corregida 1/0; verificación de controlador 0 errores, 36 advertencias; prueba básica en Emulate |
-| ST IEC | [DISHWASHING_IEC61131_ST.st](03_Structured_Text/DISHWASHING_IEC61131_ST.st) | Traducción con declaraciones y TON; compilación pendiente |
-| Diagramas | [Fuentes PlantUML y DOT](04_PlantUML/) · [PNG/SVG](04_PlantUML/render/) | D01–D07 renderizados con Graphviz; variante nativa D07 conservada, parser PlantUML no ejecutado |
-| Etiquetas | [Diccionario CSV](05_Diccionario_OPC/Diccionario_tags_OPC.csv) | 65 tags cotejados con L5X; verificación cruzada con escena incorporada |
-| Trazabilidad | [Matriz de 53 rungs](06_Verificacion/Matriz_Ladder_ST_PlantUML.csv) | Relación Ladder → ST → nodo del diagrama |
-| Comprobaciones | [Resultado estático](06_Verificacion/Resultado_verificacion_estatica.txt) · [Procedimiento y limitaciones](06_Verificacion/LEEME_validacion.md) | Inspección estática más [validación Logix básica](06_Verificacion/Validacion_Logix_ST_V5.md) |
-
-## Protocolo de ensayos (punto 4)
-
-[Protocolo P04 y plantillas de registro](08_Protocolo_ensayos/README.md): criterios propuestos, inicialización, recuperación y trazabilidad de fallas. Se documentan los ocho forzamientos auxiliares no enlazados. Las plantillas originales se conservan para futuras pruebas. [Registro ejecutado](08_Protocolo_ensayos/07_Registro_ejecutado_P04.md), [capturas](09_Evidencias/README.md) y [nuevo lote](10_Resultados/README.md) documentan las comprobaciones reportadas.
-
-## Diagrama del barrido real
-
-![Orden de las siete llamadas JSR](04_PlantUML/render/D03_Barrido.svg)
-
-## Parámetros cotejados con el L5X
-
-| Elemento | Valor |
+# Lavavajillas PLC 2026 — versión FINAL
+**Replicación académica de una línea automatizada de lavado, clasificación y recepción de vajilla**
+Autores: Rely Abiega Ccahuana y Cristhian Erick Mamani Avila | Universidad Nacional de San Agustín de Arequipa | Diciembre de 2026.
+Paquete complementario de reproducibilidad SIL, no control industrial certificado. Alcance hasta la recepción virtual; no almacenamiento robotizado ni validación física de lavado. El informe y la respuesta al evaluador se entregan por separado.
+## Archivos principales
+| Carpeta | Contenido |
 |---|---|
-| Controlador | Emulate 5570, 33.011 |
-| MainTask | Continua; watchdog 500 ms |
-| Rungs | 53 = 46 de proceso + 7 JSR |
-| Etiquetas | 65 (59 BOOL + 3 DINT + 2 TIMER + 1 COUNTER) |
-| Emisor | PRE 15000 ms; umbral GEQ 12000 ms |
-| Contador | PRE 15; no detiene al llegar al umbral |
-
-**Integridad del original (SHA-256):** `4a45240ebdb2510055c3daa3992d4677311ceb4a7c17b42d5f4f644040aa2810`.
-
-## Reproducción de los diagramas
-
-D01–D07: `dot -Tsvg D07_Actividades_PlantUML.dot -o D07_Actividades_PlantUML.svg` desde `04_PlantUML/` (sustituir el nombre para cada diagrama). Los siete `.puml` principales encapsulan exactamente el DOT renderizado. Se conserva además `D07_Actividades_PlantUML_nativo.puml` como variante de sintaxis de actividades, aún sin ejecutar. Para verificar los envoltorios o la variante nativa, usar una instalación de PlantUML con Java y Graphviz: `java -jar plantuml.jar D07_Actividades_PlantUML.puml`. Las siete imágenes son reconstrucciones de la lógica documentada, no reproducciones pixel a pixel de las figuras del informe. [Ver D07 en formato vectorial](04_PlantUML/render/D07_Actividades_PlantUML.svg).
-
-## Comprobación local
-
-Desde la raíz: `python 06_Verificacion/verificar_paquete.py` (Python 3, biblioteca estándar).
-
-## Alcance de las evidencias y observaciones
-
-- **06:** ahora se incluyen el L5X original, la escena Factory I/O, ambas fuentes ST, PlantUML, matriz y mapa OPC de la escena. Se acredita verificación Logix con 0 errores y prueba básica; sigue pendiente IEC, parser nativo PlantUML y equivalencia integral.
-- **09:** el inventario de etiquetas ya fue contrastado con la escena y se confirmaron **42 enlaces OPC reales**. Se incluye un protocolo de inicialización/recuperación; se adjuntan capturas de arranque, parada, reset y respuesta a error CNC1; otros casos quedan pendientes.
-- **02, 03, 05:** nuevo lote de 15 piezas reportado, mediciones por ruta y 353 s de duración integral; se mantienen limitaciones de cronometraje, seguimiento y ventanas antiguas.
-
-Fuentes técnicas de referencia: [Rockwell TONR](https://www.rockwellautomation.com/en-gb/docs/studio-5000-logix-designer/38-03/contents-ditamap/instruction-set/timer-and-counter-instructions/timer-on-delay-with-reset--tonr-.html), [Rockwell CTU](https://www.rockwellautomation.com/en-id/docs/studio-5000-logix-designer/37-02/contents-ditamap/instruction-set/timer-and-counter-instructions/count-up--ctu-.html). Estas páginas son de versiones posteriores; verificar disponibilidad y comportamiento en v33. La norma IEC 61131-3:2025 se cita en el informe, pero no se declara conformidad certificada.
-
-**Antes de publicar:** revisar autorización para compartir el L5X, la escena y materiales de terceros. No subir claves, licencias ni datos privados. Mantener el informe y la réplica como entrega directa al docente.
+|01_PLC|Ladder original y L5X de controlador ST aportado.|
+|02_FactoryIO|Escena original, mapa OPC y configuración; ajuste experimental de 15 piezas documentado en captura.|
+|03_Structured_Text|Fuentes históricas, ST extraído del L5X, proyecto CODESYS y ayudas para reconstruirlo.|
+|04_PlantUML|Fuentes DOT/PUMl, imágenes SVG/PNG históricas y siete PNG PlantUML aportados.|
+|05_Diccionario_OPC|Inventario original y comparación de tags Ladder–ST.|
+|06_Verificacion|Matriz rung–ST–diagrama histórica, script estático, validación FINAL, estados de fallos y comparación funcional.|
+|07_Apoyo_redaccion|Estado de las diez observaciones y antecedentes de redacción.|
+|08_Protocolo_ensayos|Protocolo P04, plantillas, registros históricos y ejecución reportada FINAL.|
+|09_Evidencias|Capturas históricas y nuevas, con índices.|
+|10_Resultados|Conjuntos históricos separados de la nueva muestra de 45 piezas.|
+## Resultados de esta revisión
+Tres corridas independientes reportadas (15 piezas cada una); 45/45 destinos correctos, 353 s por corrida, caudal por ventana 152,97 piezas/h, disponibilidad observada 100 % según ausencia de paradas reportadas. Media del ciclo 143 s y varianza/desviación cero de los registros; no acreditan variabilidad real nula. 33 transiciones de distinta clase; margen calculado 12,5 s; seguimiento continuo no acreditado. Studio 5000 Verify Controller 0/0 y ejecución ST, CODESYS generación de código 0/0. Pruebas CNC2, desconexión OPC y estados del pusher. Rearranque automático OPC y bloqueo sin método/duración son limitaciones. Comparación Ladder–ST acotada a casos observados; no prueba formal.
+## Leer primero
+- [Estado de observaciones](07_Apoyo_redaccion/Estado_10_observaciones_FINAL.md)
+- [Validación técnica](06_Verificacion/Validacion_FINAL.md)
+- [Datos y límites](10_Resultados/FINAL/README.md)
+- [Protocolo y reproducción](08_Protocolo_ensayos/Registro_FINAL.md)
+- [Índice de nuevas evidencias](09_Evidencias/FINAL/Indice_capturas_FINAL.csv)
+- [Proyecto CODESYS](03_Structured_Text/CODESYS/README.md)
+Los nombres y textos de versiones previas se mantienen solamente como antecedentes, no como estado vigente. Verificar autorización de publicación de fuentes y capturas. No compartir licencias ni credenciales. La publicación GitHub FINAL todavía no está confirmada.
+## Integridad
+`MANIFIESTO_SHA256.txt` lista todas las entradas salvo el propio manifiesto. `python 06_Verificacion/verificar_paquete.py` verifica la base histórica; `python 06_Verificacion/verificar_FINAL.py` verifica manifiesto, exportación ST y resultados nuevos. Ninguno ejecuta un PLC ni certifica las mediciones.

@@ -1,0 +1,11 @@
+﻿variable,n,unidad,media,varianza_muestral,desviacion_muestral
+Ciclo individual,45,s,143,0,0.0
+Emision a vision,45,s,125,0,0.0
+Vision a salida,45,s,2.5,0.0,0.0
+Salida a recepcion,45,s,15.5,0.0,0.0
+Intervalo entre emisiones,42,s,15,0,0.0
+Intervalo entre detecciones,42,s,15,0,0.0
+Margen salida-siguiente vision,42,s,12.5,0.0,0.0
+Duracion por corrida,3,s,353,0,0.0
+Caudal por corrida,3,piezas/h,152.97450424929178,0.0,0.0
+Disponibilidad por corrida,3,%,100,0,0.0
