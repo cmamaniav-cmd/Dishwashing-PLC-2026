@@ -1,0 +1,12 @@
+﻿escenario,Ladder,ST,evaluacion,grupo_evidencia_ST
+Arranque,5 órdenes=1,5 órdenes=1,coincide en estados registrados,09_ST_arranque_parada
+Parada,5 órdenes=0,5 órdenes=0,coincide en estados registrados,09_ST_arranque_parada
+Temporizador,PRE 15000,PRE 15000,coincide configuración,10_ST_emision_distribucion_sorter
+Emision,15 s reportados,15 s reportados,coincide nominal/registro manual; sin traza de flancos,10_ST_emision_distribucion_sorter
+Conteo,15 piezas por corrida reportadas,ACC 5 y 15 capturados,coincidencia parcial; no traza de cada flanco,10_ST_emision_distribucion_sorter / 11_ST_reset
+Distribucion,impar CNC1 / par CNC2,primeras dos piezas reportadas,coincidencia en caso observado,10_ST_emision_distribucion_sorter
+Clasificacion,"P izquierda, T derecha, C centro",tres rutas capturadas,coincidencia de rutas; no 45 piezas ST ni entradas idénticas,10_ST_emision_distribucion_sorter
+Reset,ACC 8→0 en ensayo histórico,ACC 15→0 y liberación reset,coincidencia funcional en casos distintos,11_ST_reset
+CNC2,error 1/start 0; restitución 0/1,error 1/start 0; restitución 0/1,coincide permiso lógico,12_ST_CNC2_OPC
+OPC,detención virtual; órdenes 1; rearranque automático,igual,"coincide limitación; desconexión manual, no pérdida abrupta",12_ST_CNC2_OPC
+Pusher,estados 1/0/0/0/0 → 0/0/1/1/0 → 1/0/0/0/0,igual,estados coincidentes; bloqueo no acreditado independientemente,13_ST_pusher_antes_durante_despues

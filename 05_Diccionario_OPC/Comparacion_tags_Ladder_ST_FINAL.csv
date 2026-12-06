@@ -1,0 +1,71 @@
+﻿Etiqueta,Tipo_Ladder,Tipo_ST,Estado
+Auto_mode,BOOL,BOOL,comun
+Sistema_on,BOOL,BOOL,comun
+ciclo_pusher,BOOL,BOOL,comun
+cnc1_abierto,BOOL,BOOL,comun
+cnc1_error,BOOL,BOOL,comun
+cnc1_ocupado,BOOL,BOOL,comun
+cnc1_reset,BOOL,BOOL,comun
+cnc1_start,BOOL,BOOL,comun
+cnc1_stop,BOOL,BOOL,comun
+cnc2_abierto,BOOL,BOOL,comun
+cnc2_error,BOOL,BOOL,comun
+cnc2_ocupado,BOOL,BOOL,comun
+cnc2_reset,BOOL,BOOL,comun
+cnc2_start,BOOL,BOOL,comun
+cnc2_stop,BOOL,BOOL,comun
+contador,TIMER,,ausente ST
+contador_platos,COUNTER,COUNTER,comun
+desviar_plato,BOOL,BOOL,comun
+emisor1,BOOL,BOOL,comun
+motor_adelante,BOOL,BOOL,comun
+motor_derecha_1,BOOL,BOOL,comun
+motor_derecha_1_1,BOOL,BOOL,comun
+motor_entrada,BOOL,BOOL,comun
+motor_izquierda_1,BOOL,BOOL,comun
+motor_izquierda_1_1,BOOL,BOOL,comun
+motor_lav1,BOOL,BOOL,comun
+motor_lav_1,BOOL,BOOL,comun
+motor_lav_1_1,BOOL,BOOL,comun
+motor_lav_2_2,BOOL,BOOL,comun
+motor_lavadora_1,BOOL,BOOL,comun
+motor_lavadora_2,BOOL,BOOL,comun
+motor_union,BOOL,BOOL,comun
+motot_lav_2,BOOL,BOOL,comun
+open,BOOL,BOOL,comun
+paso_pusher,DINT,DINT,comun
+pieza_1,BOOL,BOOL,comun
+pieza_4,BOOL,BOOL,comun
+pieza_6,BOOL,BOOL,comun
+plato_par,BOOL,BOOL,comun
+pulso_desvio,BOOL,BOOL,comun
+pulso_sensor,BOOL,BOOL,comun
+pusher_1,BOOL,BOOL,comun
+pusher_adelante,BOOL,BOOL,comun
+pusher_atras,BOOL,BOOL,comun
+reset_contador,BOOL,BOOL,comun
+residuo_plato,DINT,DINT,comun
+retorno_pusher,BOOL,BOOL,comun
+salida_1,BOOL,BOOL,comun
+salida_1_1,BOOL,BOOL,comun
+salida_1_1_1,BOOL,BOOL,comun
+salida_2,BOOL,BOOL,comun
+salida_2_2,BOOL,BOOL,comun
+salida_2_2_2,BOOL,BOOL,comun
+sensor_de_vision,DINT,DINT,comun
+sensor_entrada,BOOL,BOOL,comun
+sorter_avance,BOOL,BOOL,comun
+sorter_derecha,BOOL,BOOL,comun
+sorter_izquierda,BOOL,BOOL,comun
+spur1A,BOOL,BOOL,comun
+spur1B,BOOL,BOOL,comun
+spur2A,BOOL,BOOL,comun
+spur2B,BOOL,BOOL,comun
+st_cond_desvio,,BOOL,agregado ST
+st_cond_entrada,,BOOL,agregado ST
+st_emisor,,FBD_TIMER,agregado ST
+st_flanco_desvio,,BOOL,agregado ST
+st_flanco_entrada,,BOOL,agregado ST
+start_PB,BOOL,BOOL,comun
+stop_OK,BOOL,BOOL,comun
+t_emisor,TIMER,TIMER,comun

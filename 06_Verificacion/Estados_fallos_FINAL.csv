@@ -1,0 +1,27 @@
+﻿lenguaje,prueba,variable,antes,durante,despues,alcance
+Ladder,CNC2,cnc2_error,0,1,0,"CAP; recuperación lógica, no mecánica"
+Ladder,CNC2,cnc2_start,1,0,1,"CAP; recuperación lógica, no mecánica"
+Ladder,CNC2,cnc1_start,1,1,,"CAP; recuperación lógica, no mecánica"
+Ladder,CNC2,Sistema_on,1,1,,"CAP; recuperación lógica, no mecánica"
+Ladder,OPC,Sistema_on,1,1,,CAP durante; estados posteriores no capturados
+Ladder,OPC,motor_entrada,1,1,,CAP durante; estados posteriores no capturados
+Ladder,OPC,motor_union,1,1,,CAP durante; estados posteriores no capturados
+Ladder,OPC,Transportadores,marcha,detenidos,rearranque automatico,REG; indicador OPC CAP
+Ladder,Pusher,pusher_atras,1,0,1,"CAP; bloqueo reportado, mecanismo y duración no documentados"
+Ladder,Pusher,pusher_adelante,0,0,0,"CAP; bloqueo reportado, mecanismo y duración no documentados"
+Ladder,Pusher,pusher_1,0,1,0,"CAP; bloqueo reportado, mecanismo y duración no documentados"
+Ladder,Pusher,ciclo_pusher,0,1,0,"CAP; bloqueo reportado, mecanismo y duración no documentados"
+Ladder,Pusher,retorno_pusher,0,0,0,"CAP; bloqueo reportado, mecanismo y duración no documentados"
+ST,CNC2,cnc2_error,0,1,0,"CAP; recuperación lógica, no mecánica"
+ST,CNC2,cnc2_start,1,0,1,"CAP; recuperación lógica, no mecánica"
+ST,CNC2,cnc1_start,1,1,,"CAP; recuperación lógica, no mecánica"
+ST,CNC2,Sistema_on,1,1,,"CAP; recuperación lógica, no mecánica"
+ST,OPC,Sistema_on,1,1,,CAP durante; estados posteriores no capturados
+ST,OPC,motor_entrada,1,1,,CAP durante; estados posteriores no capturados
+ST,OPC,motor_union,1,1,,CAP durante; estados posteriores no capturados
+ST,OPC,Transportadores,marcha,detenidos,rearranque automatico,REG; indicador OPC CAP
+ST,Pusher,pusher_atras,1,0,1,"CAP; bloqueo reportado, mecanismo y duración no documentados"
+ST,Pusher,pusher_adelante,0,0,0,"CAP; bloqueo reportado, mecanismo y duración no documentados"
+ST,Pusher,pusher_1,0,1,0,"CAP; bloqueo reportado, mecanismo y duración no documentados"
+ST,Pusher,ciclo_pusher,0,1,0,"CAP; bloqueo reportado, mecanismo y duración no documentados"
+ST,Pusher,retorno_pusher,0,0,0,"CAP; bloqueo reportado, mecanismo y duración no documentados"

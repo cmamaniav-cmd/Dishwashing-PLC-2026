@@ -1,3 +1,5 @@
+> **Documento histórico de la revisión anterior.** Para el estado vigente, consultar `README.md` en la raíz y `06_Verificacion/Validacion_FINAL.md`. No interpretar sus pendientes como estado actual.
+
 # Verificación técnica y pruebas pendientes
 
 ## Resultado de la inspección

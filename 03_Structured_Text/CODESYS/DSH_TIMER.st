@@ -1,0 +1,9 @@
+TYPE DSH_TIMER :
+STRUCT
+    PRE : DINT;
+    ACC : DINT;
+    EN : BOOL;
+    TT : BOOL;
+    DN : BOOL;
+END_STRUCT
+END_TYPE

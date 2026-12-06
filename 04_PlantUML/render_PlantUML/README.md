@@ -1,0 +1,2 @@
+# Imágenes de PlantUML aportadas
+Siete PNG obtenidos por los autores mediante el servicio PlantUML, según registro de la sesión; archivos PNG comprobados como imágenes válidas. D01–D06 corresponden a envoltorios @startdot; D07 corresponde a la variante de actividades nativa. Se mantienen aparte los renderizados Graphviz y las fuentes originales. No se repitió el renderizador en este entorno ni se acredita igualdad pixel a pixel o validación funcional por el diagrama.

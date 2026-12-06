@@ -1,3 +1,5 @@
+> **Documento histórico de la revisión anterior.** Para el estado vigente, consultar `README.md` en la raíz y `06_Verificacion/Validacion_FINAL.md`. No interpretar sus pendientes como estado actual.
+
 # Texto de incorporación — punto 4
 
 **Texto de propuesta metodológica anterior al registro V5.** Para resultados observados usar `Actualizacion_V5_informe_y_replica.md`. **Uso interno:** adaptar a la numeración definitiva. No afirmar que las pruebas se ejecutaron hasta contar con registros. Mantener informe y réplica fuera del repositorio si se prefiere; este texto es apoyo.

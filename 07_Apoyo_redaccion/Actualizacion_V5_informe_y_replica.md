@@ -1,3 +1,5 @@
+> **Documento histórico de la revisión anterior.** Para el estado vigente, consultar `README.md` en la raíz y `06_Verificacion/Validacion_FINAL.md`. No interpretar sus pendientes como estado actual.
+
 # Actualización V5 — texto de incorporación al informe y respuesta al docente
 
 Proyecto: Replicación académica de una línea automatizada de lavado, clasificación y recepción de vajilla. Autores: Rely Abiega Ccahuana y Cristhian Erick Mamani Avila.

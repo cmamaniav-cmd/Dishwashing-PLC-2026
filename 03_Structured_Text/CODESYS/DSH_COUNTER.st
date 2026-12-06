@@ -1,0 +1,11 @@
+TYPE DSH_COUNTER :
+STRUCT
+    PRE : DINT;
+    ACC : DINT;
+    CU : BOOL;
+    CD : BOOL;
+    DN : BOOL;
+    OV : BOOL;
+    UN : BOOL;
+END_STRUCT
+END_TYPE

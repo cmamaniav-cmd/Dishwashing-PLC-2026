@@ -1,3 +1,5 @@
+> **Documento histórico de la revisión anterior.** Para el estado vigente, consultar `README.md` en la raíz y `06_Verificacion/Validacion_FINAL.md`. No interpretar sus pendientes como estado actual.
+
 # Texto sugerido para la réplica — Observaciones 06 y 09
 
 ## Observación 06 — Reproducibilidad de la programación
